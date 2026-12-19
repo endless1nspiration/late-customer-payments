@@ -48,11 +48,11 @@ If this were real company data, here's what I would recommend to the collections
 
 Every Monday at 10 AM, a Power Automate flow reads the customer totals from Excel in OneDrive. It picks the customers marked "Yes" in the send_reminder column and sends a reminder email for each one, up to 5 per run. For testing, the emails go to my own inbox instead of real customers.
 
-<!-- flow screenshot goes here -->
+<img width="1676" height="1318" alt="Screenshot 2026-12-19 at 4 50 12 AM" src="https://github.com/user-attachments/assets/deca573c-575f-4133-a8ad-326bb30116d9" />
 
 Here's what the reminders look like when they land in Outlook.
 
-<!-- outlook screenshot goes here -->
+<img width="2468" height="639" alt="Screenshot 2026-12-19 at 4 51 16 AM" src="https://github.com/user-attachments/assets/6945a119-25bf-4160-89da-710b0bb6a194" />
 
 ## Files
 
