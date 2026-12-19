@@ -4,14 +4,19 @@
 
 ![SQL](https://img.shields.io/badge/SQL-Azure-00E5FF?style=for-the-badge&labelColor=0B0618) ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-FF2D95?style=for-the-badge&labelColor=0B0618) ![Power Automate](https://img.shields.io/badge/Power%20Automate-Reminders-00E5FF?style=for-the-badge&labelColor=0B0618)
 
-### 🎬 Watch the demo 
+An accounts receivable project that finds which customers are paying late, how much is overdue, and how long it has been sitting there.
+
+### 🎬 Watch the demo
 
 It walks through the SQL, the Power BI dashboard and the Power Automate flow.
 
 https://github.com/user-attachments/assets/c3349326-911b-4401-bd19-93345c6c18fd
 
+## What I did
 
-An accounts receivable analysis that finds which customers are paying late, how much is overdue, and how long it has been outstanding. I cleaned the invoice and payment data in SQL (duplicates, missing due dates, orphan payments, overpayments) and calculated each invoice's outstanding balance. Then I grouped the unpaid invoices into aging buckets (Current, 1–30, 31–60, 61–90, 90+ days) and totaled them by customer. I built a two page Power BI dashboard so a manager can see where the money is stuck and who to call first. I also built a Power Automate flow that emails a reminder every Monday for the customers flagged for follow up. The data is a practice dataset, not real company data.
+I cleaned the invoice and payment data in SQL (duplicates, missing due dates, orphan payments, overpayments and messy region names) and calculated each invoice's outstanding balance. Then I grouped the unpaid invoices into aging buckets (Current, 1–30, 31–60, 61–90, 90+ days) and totaled them by customer. I built a two page Power BI dashboard so a manager can see where the money is stuck and who to call first. Last, I set up a Power Automate flow that sends a reminder email every Monday for the customers flagged for follow up.
+
+The data is practice sample data, not real company data. It has 3 tables with 60 customers, 2,076 invoices and 1,861 payments. All the "days late" numbers are counted as of November 30, 2026.
 
 ![Dashboard front page](dashboard/dashboard%20front%20page.png)
 
@@ -22,12 +27,32 @@ An accounts receivable analysis that finds which customers are paying late, how 
 - C021 owes the most at $42,974 across 17 invoices.
 - C001 owes $21,617 but is only 9 days late, so owing a lot doesn't always mean paying late.
 - The data checks found 6 duplicate invoices, 8 invoices with no due date, 4 payments tied to invoice IDs that don't exist and 3 invoices that were overpaid.
+- Two customers (C007 and C033) had their region typed in lowercase. A normal GROUP BY hid it because SQL Server ignores capitalization by default, so I used a case sensitive check to catch it.
 
 ## Who to call first
 
 Page 2 plots every customer by how much they owe and how late their oldest invoice is. The ones in the top right are the first calls to make.
 
 ![Dashboard second page](dashboard/dashboard%20second%20page.png)
+
+## What I'd do next
+
+If this were real company data, here's what I would recommend to the collections team.
+
+- Call C021 and C058 first since they owe the most and sit in the top right of the chart.
+- Go after the $136K that's more than 90 days late before it gets harder to collect.
+- Fix the 8 invoices with no due date so they show up in the aging report.
+- Clean up the region names where they're entered so reports by region come out right.
+
+## Automatic reminders
+
+Every Monday at 10 AM, a Power Automate flow reads the customer totals from Excel in OneDrive. It picks the customers marked "Yes" in the send_reminder column and sends a reminder email for each one, up to 5 per run. For testing, the emails go to my own inbox instead of real customers.
+
+<!-- flow screenshot goes here -->
+
+Here's what the reminders look like when they land in Outlook.
+
+<!-- outlook screenshot goes here -->
 
 ## Files
 
@@ -37,4 +62,4 @@ Page 2 plots every customer by how much they owe and how late their oldest invoi
 
 ## How it's set up
 
-The data lives in an Azure SQL Database on Microsoft Azure. I write and run all queries in VS Code with the SQL Server (mssql) extension. I saved the query results to Excel in OneDrive and built the dashboard in the Power BI web app.
+The data lives in an Azure SQL Database on Microsoft Azure. I write and run all queries in VS Code with the SQL Server (mssql) extension. I saved the query results to Excel in OneDrive and built the dashboard in the Power BI web app. The reminder flow runs in Power Automate with the Excel Online connector.
