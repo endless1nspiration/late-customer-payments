@@ -4,7 +4,7 @@
 
 ### 🎬 Watch the demo 
 
-It walks through the SQL, the Power BI dashboard and the weekly reminder emails.
+It walks through the SQL, the Power BI dashboard and the Power Automate flow.
 
 https://github.com/user-attachments/assets/8007a99a-0cc3-4eac-9ce9-b68bbd9eb857
 
