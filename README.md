@@ -6,7 +6,8 @@
 
 It walks through the SQL, the Power BI dashboard and the Power Automate flow.
 
-https://github.com/user-attachments/assets/8007a99a-0cc3-4eac-9ce9-b68bbd9eb857
+https://github.com/user-attachments/assets/c3349326-911b-4401-bd19-93345c6c18fd
+
 
 An accounts receivable analysis that finds which customers are paying late, how much is overdue, and how long it has been outstanding. I cleaned the invoice and payment data in SQL (duplicates, missing due dates, orphan payments, overpayments) and calculated each invoice's outstanding balance. Then I grouped the unpaid invoices into aging buckets (Current, 1–30, 31–60, 61–90, 90+ days) and totaled them by customer. I built a two page Power BI dashboard so a manager can see where the money is stuck and who to call first. I also built a Power Automate flow that emails a reminder every Monday for the customers flagged for follow up. The data is a practice dataset, not real company data.
 
