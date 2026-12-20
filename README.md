@@ -10,7 +10,8 @@ I wanted to find out which customers are paying late, how much they owe, and how
 
 It walks through the SQL, the Power BI dashboard and the Power Automate flow.
 
-https://github.com/user-attachments/assets/c3349326-911b-4401-bd19-93345c6c18fd
+https://github.com/user-attachments/assets/fa29aac6-1d8a-4263-85fd-5dc3abe95ac5
+
 
 ## What I did
 
