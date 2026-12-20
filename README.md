@@ -14,9 +14,9 @@ https://github.com/user-attachments/assets/c3349326-911b-4401-bd19-93345c6c18fd
 
 ## What I did
 
-I started in SQL by cleaning up the invoice and payment data. I looked for duplicate invoices, missing due dates, payments that didn't match any invoice, overpayments and region names that were typed different ways. Once the data was clean, I worked out how much was still owed on each invoice. Next, I grouped the unpaid invoices by how many days late they were and added up what each customer owes. From there, I built a two-page Power BI dashboard so a manager can quickly see where the money is stuck and who to call first. Finally, I set up a Power Automate flow that sends a reminder email every Monday to the customers who need a follow-up.
+I started in SQL by cleaning up the invoice and payment data. I looked for duplicate invoices and missing due dates. I also caught payments that didn't match any invoice and a few areas that were spelled two different ways. Once the data was clean I worked out how much was still owed on each invoice. Next I grouped the unpaid invoices by how many days late they were and added up what each customer owes. From there I built a two-page Power BI dashboard so a manager can quickly see where the money is stuck and who to call first. Finally I set up a Power Automate flow that sends a reminder email every Monday to the customers who need a follow-up.
 
-All of this came from 3 tables holding 60 customers, 2,076 invoices and 1,861 payments. Once everything was cleaned up and laid out side by side, a few things stood out that I didn't expect.
+All of this came from 3 tables holding 60 customers, 2,076 invoices and 1,861 payments.
 
 ![Dashboard front page](dashboard/dashboard%20front%20page.png)
 
@@ -27,7 +27,7 @@ All of this came from 3 tables holding 60 customers, 2,076 invoices and 1,861 pa
 - C021 owes the most at $42,974 across 17 invoices.
 - C001 owes $21,617 but is only 9 days late, so owing a lot doesn't always mean paying late.
 - The data checks found 6 duplicate invoices, 8 invoices with no due date, 4 payments tied to invoice IDs that don't exist and 3 invoices that were overpaid.
-- Two customers, C007 and C033, had their region typed in lowercase. A normal GROUP BY hid it because SQL Server ignores capitalization by default, so I used a case-sensitive check to catch it.
+- Two customers had their area typed in lowercase. It was easy to miss, so I wrote an extra check to catch it.
 
 ## Who to call first
 
@@ -42,7 +42,7 @@ If this were real company data, here's what I would recommend to the collections
 - Call C021 and C058 first since they owe the most and sit in the top right of the chart.
 - Go after the $136K that's more than 90 days late before it gets harder to collect.
 - Fix the 8 invoices with no due date so they show up in the late totals.
-- Clean up the region names where they're entered so reports by region come out right.
+- Clean up the area names where they're entered so reports by area come out right.
 
 ## Automatic reminders
 
