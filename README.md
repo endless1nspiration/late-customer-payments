@@ -1,6 +1,6 @@
-<p align="center"><img src="dashboard/banner.svg" alt="Late Customer Payments banner" width="100%"></p>
+<p align="center"><img src="dashboard/banner.svg" alt="Unpaid Invoice Tracker banner" width="100%"></p>
 
-# Tracking Late Customer Payments with SQL
+# Unpaid Invoice Tracker
 
 ![SQL](https://img.shields.io/badge/SQL-Azure-00E5FF?style=for-the-badge&labelColor=0B0618) ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-FF2D95?style=for-the-badge&labelColor=0B0618) ![Power Automate](https://img.shields.io/badge/Power%20Automate-Reminders-00E5FF?style=for-the-badge&labelColor=0B0618)
 
@@ -54,6 +54,8 @@ To keep those follow-ups from slipping, I set up a Power Automate flow that runs
 Here's what the reminders look like when they land in Outlook.
 
 <img width="2468" height="639" alt="Reminder emails in Outlook" src="https://github.com/user-attachments/assets/6945a119-25bf-4160-89da-710b0bb6a194" />
+
+After that, two emails get sent to the owner. One sums up who was reminded, and the other shows who is more than 90 days late.
 
 ## Files
 
