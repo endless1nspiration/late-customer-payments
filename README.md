@@ -1,6 +1,7 @@
 <p align="center"><img src="dashboard/banner.svg" alt="Unpaid Invoice Tracker banner" width="100%"></p>
 
-<img width="1280" height="357" alt="bars" src="https://github.com/user-attachments/assets/023f74d9-9bd4-436a-8a9c-79418e723af0" />
+<img width="1280" height="357" alt="bars" src="https://github.com/user-attachments/assets/5d7fa9cc-4b05-4e87-81fc-f4ee63338faa" />
+
 
 # Unpaid Invoice Tracker
 
