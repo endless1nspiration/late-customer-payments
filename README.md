@@ -1,5 +1,7 @@
 <p align="center"><img src="dashboard/banner.svg" alt="Unpaid Invoice Tracker banner" width="100%"></p>
 
+<img width="1280" height="357" alt="bars" src="https://github.com/user-attachments/assets/023f74d9-9bd4-436a-8a9c-79418e723af0" />
+
 # Unpaid Invoice Tracker
 
 ![SQL](https://img.shields.io/badge/SQL-Azure-00E5FF?style=for-the-badge&labelColor=0B0618) ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-FF2D95?style=for-the-badge&labelColor=0B0618) ![Power Automate](https://img.shields.io/badge/Power%20Automate-Reminders-00E5FF?style=for-the-badge&labelColor=0B0618)
@@ -8,9 +10,9 @@ I wanted to find out which customers are paying late, how much they owe, and how
 
 ### 🎬 Watch the demo
 
-It walks through the SQL, the Power BI dashboard and the Power Automate flow.
+It walks through the whole project, from the SQL query and the Excel cleanup to the Power BI dashboard, the Power Automate flow and the emails it sends.
 
-https://github.com/user-attachments/assets/88510466-4625-489f-9535-0d46b896b183
+https://github.com/user-attachments/assets/fba8a4eb-3347-4c73-83b1-4b47b17ed90c
 
 
 
