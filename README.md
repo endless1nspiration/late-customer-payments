@@ -4,7 +4,7 @@
 
 # Unpaid Invoice Tracker
 
-![SQL](https://img.shields.io/badge/SQL-Azure-28AA96?style=for-the-badge&labelColor=000000) ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-C81E3C?style=for-the-badge&labelColor=000000) ![Power Automate](https://img.shields.io/badge/Power%20Automate-Reminders-28AA96?style=for-the-badge&labelColor=000000)
+![SQL](https://img.shields.io/badge/SQL-Azure-28AA96?style=for-the-badge&labelColor=070201) ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-C81E3C?style=for-the-badge&labelColor=070201) ![Power Automate](https://img.shields.io/badge/Power%20Automate-Reminders-28AA96?style=for-the-badge&labelColor=070201)
 
 I wanted to find out which customers are paying late, how much they owe, and how long that money has been waiting.
 
