@@ -7,7 +7,7 @@
 
 ![SQL](https://img.shields.io/badge/SQL-Azure-28AA96?style=for-the-badge&labelColor=070201) ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-C81E3C?style=for-the-badge&labelColor=070201) ![Power Automate](https://img.shields.io/badge/Power%20Automate-Reminders-28AA96?style=for-the-badge&labelColor=070201)
 
-**Project 2 of 2** · My own data in Azure SQL · Previous: [← Inflation and Interest Rates Dashboard](https://github.com/endless1nspiration/inflation-and-interest-rates)
+**Project 2 of 2** · Data in Azure SQL · Previous: [← Inflation and Interest Rates Dashboard](https://github.com/endless1nspiration/inflation-and-interest-rates)
 
 I wanted to find out which customers are paying late, how much they owe, and how long that money has been waiting.
 
