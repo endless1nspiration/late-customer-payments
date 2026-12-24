@@ -103,3 +103,29 @@ ORDER BY total_owed DESC;
 
 -- Added up the unpaid invoices for each customer to show how many they have, how much they owe and how late their oldest invoice is
 -- All 60 customers owe money. C021 owes the most at $42,974. C001 owes $21,617 but is only 9 days late, this shows that owing a lot does not always mean paying late
+
+-- Unpaid invoices: what was billed, what was paid, what is still owed and how late it is
+
+SELECT
+    i.invoice_id                             AS [Invoice],
+    i.customer_id                            AS [Customer],
+    i.due_date                               AS [Due Date],
+    i.amount                                 AS [Billed],
+    ISNULL(p.paid, 0)                        AS [Paid],
+    i.amount - ISNULL(p.paid, 0)             AS [Still Owed],
+    DATEDIFF(DAY, i.due_date, '2026-11-30')  AS [Days Late],
+    CASE
+        WHEN i.due_date IS NULL THEN 'No due date'
+        WHEN DATEDIFF(DAY, i.due_date, '2026-11-30') <= 0  THEN 'Current'
+        WHEN DATEDIFF(DAY, i.due_date, '2026-11-30') <= 30 THEN '1-30'
+        WHEN DATEDIFF(DAY, i.due_date, '2026-11-30') <= 60 THEN '31-60'
+        WHEN DATEDIFF(DAY, i.due_date, '2026-11-30') <= 90 THEN '61-90'
+        ELSE '90+'
+    END                                      AS [How Late]
+FROM (SELECT DISTINCT * FROM dbo.invoices) AS i
+LEFT JOIN (SELECT invoice_id, SUM(amount_paid) AS paid
+           FROM dbo.payments
+           GROUP BY invoice_id) AS p
+    ON p.invoice_id = i.invoice_id
+WHERE i.amount - ISNULL(p.paid, 0) > 0
+ORDER BY [Still Owed] DESC;
